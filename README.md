@@ -1,5 +1,6 @@
-#Ridge & Lasso Regression
- 
+-------------------------------------------------------
+Ridge and Lasso Regression on Diabetes Dataset
+-------------------------------------------------------
 Machine Learning | Regularization | Scikit-learn
 
 This experiment explores Ridge and Lasso Regression and compares their performance with standard Linear Regression using the Diabetes dataset from Scikit-learn.
