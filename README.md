@@ -1,68 +1,189 @@
-Ridge and Lasso Regression on the Diabetes Dataset
-📌 Objective
+🧪 Experiment 3 — Ridge & Lasso Regression
+Machine Learning | Regularization | Scikit-learn
 
-To implement and compare Linear Regression, Ridge Regression, and Lasso Regression using the Diabetes dataset available in Scikit-learn.
+This experiment explores Ridge and Lasso Regression and compares their performance with standard Linear Regression using the Diabetes dataset from Scikit-learn.
 
-🧰 Technologies Used
-Python
-Scikit-learn
-Linear Regression
-Ridge Regression
-Lasso Regression
-GridSearchCV
-Mean Squared Error (MSE)
-R² Score
-📊 Dataset
+The main goal is to understand how regularization helps control model complexity and prevent overfitting.
 
-The experiment uses the built-in Diabetes dataset from sklearn.datasets.
+🎯 Objective
 
-The dataset contains 442 samples and 10 features related to diabetes progression.
+To implement and compare:
 
-🔬 Methodology
-Load the Diabetes dataset.
-Split the data into training and testing sets using an 80:20 ratio.
-Train a standard Linear Regression model.
-Train a Ridge Regression model and use GridSearchCV to find the best alpha value from:
+📈 Linear Regression
+🟦 Ridge Regression (L2 Regularization)
+🟩 Lasso Regression (L1 Regularization)
+
+The models are evaluated using Mean Squared Error (MSE) and R² Score.
+
+📂 Dataset
+
+The experiment uses the built-in Diabetes Dataset provided by Scikit-learn.
+
+Dataset details:
+
+Samples: 442
+Features: 10
+Target: Quantitative measure of disease progression
+from sklearn.datasets import load_diabetes
+
+diabetes = load_diabetes()
+X = diabetes.data
+y = diabetes.target
+
+⚙️ Workflow
+Diabetes Dataset
+       │
+       ▼
+Train / Test Split
+       │
+       ├───────────────┐
+       │               │
+       ▼               ▼
+Linear Regression   Regularization
+                       │
+                ┌──────┴──────┐
+                ▼             ▼
+             Ridge          Lasso
+               │              │
+               └──────┬───────┘
+                      ▼
+                GridSearchCV
+                      │
+                      ▼
+               Model Evaluation
+                      │
+             ┌────────┴────────┐
+             ▼                 ▼
+            MSE              R² Score
+
+🔧 Implementation
+1. Train-Test Split
+
+The dataset is divided into:
+
+80% Training Data
+20% Testing Data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+
+2. Linear Regression
+
+A standard Linear Regression model is trained as the baseline model.
+
+3. Ridge Regression
+
+Ridge Regression applies L2 regularization.
+
+The following alpha values are tested using GridSearchCV:
+
 0.1
 1
 10
-Train a Lasso Regression model and use GridSearchCV to find the best alpha value from:
+
+4. Lasso Regression
+
+Lasso Regression applies L1 regularization, which can also shrink some feature coefficients to zero.
+
+The following values are tested:
+
 0.001
 0.01
 0.1
-Evaluate all three models using:
-Mean Squared Error (MSE)
+
+📊 Model Evaluation
+
+Each model is evaluated using:
+
+Mean Squared Error
+MSE = Average of squared prediction errors
+
+
+Lower MSE → Better performance
+
 R² Score
-Compare the performance of the models.
-📈 Evaluation Metrics
+R² = Proportion of variance explained by the model
 
-Mean Squared Error (MSE): Measures the average squared difference between actual and predicted values. Lower values indicate better performance.
 
-R² Score: Measures how well the model explains the variance in the target variable. Higher values indicate better performance.
+Higher R² → Better performance
 
-🧪 Models Compared
-Model	Regularization	Hyperparameter Tuning
-Linear Regression	None	No
-Ridge Regression	L2	Yes
-Lasso Regression	L1	Yes
-💡 Key Learning Outcomes
-Understand the concept of regularization in regression.
-Learn how Ridge (L2) regularization helps reduce the impact of large coefficients.
-Learn how Lasso (L1) regularization can perform feature selection by shrinking coefficients toward zero.
-Use GridSearchCV for hyperparameter tuning.
-Compare regression models using MSE and R² metrics.
-🚀 Conclusion
+🏆 Model Comparison
 
-This experiment demonstrates how regularization techniques can be used to improve and control regression models. Linear, Ridge, and Lasso Regression are evaluated on the same dataset, allowing their performance to be compared using standardized evaluation metrics.
+The program automatically displays the best hyperparameters and performance of each model.
 
-The complete implementation is available in the Python source file included in this repository.
+Best Ridge Alpha : ...
+Best Lasso Alpha : ...
 
-📁 Files
+-------------------------------------------------------
+Model               MSE            R2 Score
+-------------------------------------------------------
+Linear Regression   ...            ...
+Ridge Regression    ...            ...
+Lasso Regression    ...            ...
+
+
+This makes it easy to determine which regularization technique performs best on the test data.
+
+🧠 Key Concepts Learned
+Ridge Regression — L2
+
+Ridge adds a penalty based on the squared magnitude of coefficients.
+
+It helps:
+
+Reduce large coefficients
+Handle multicollinearity
+Improve model stability
+Reduce overfitting
+Lasso Regression — L1
+
+Lasso adds a penalty based on the absolute magnitude of coefficients.
+
+It can:
+
+Reduce model complexity
+Shrink coefficients toward zero
+Perform automatic feature selection
+Produce simpler models
+🔍 Why GridSearchCV?
+
+Instead of manually choosing the regularization strength, GridSearchCV tests multiple values using 5-fold cross-validation and selects the best-performing parameter.
+
+GridSearchCV(model, parameters, cv=5)
+
+
+This provides a systematic way to tune the models.
+
+📌 Technologies
+Python
+NumPy
+Scikit-learn
+Machine Learning
+Regression
+Cross-Validation
+Hyperparameter Tuning
+
+📁 Project Structure
 Experiment-3/
 │
 ├── ridge_lasso_diabetes.py
 └── README.md
 
-🏷️ Tags
+🚀 How to Run
 
-Python Machine Learning Regression Ridge Regression Lasso Regression Scikit-learn GridSearchCV Diabetes Dataset
+Clone the repository and run:
+
+python ridge_lasso_diabetes.py
+
+
+Make sure Scikit-learn is installed:
+
+pip install scikit-learn
+
+💭 Conclusion
+
+This experiment demonstrates the practical difference between ordinary regression and regularized regression.
+
+By comparing Linear, Ridge, and Lasso Regression, we can understand
